@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartamento 57,20 m² · Maquete 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,sans-serif;color:#253c35;background:radial-gradient(#b6b9ac55 1px,transparent 1px) 0 0/20px 20px,#f5f4ed;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,aside,#rooms{position:absolute;pointer-events:none}
+header{inset:32px 4% auto;display:flex;align-items:center;gap:16px}
+header i{width:46px;height:46px;border-radius:14px;background:#24493f;display:grid;place-items:center;color:white}
+h1{font-size:22px;margin:0;letter-spacing:-.8px;font-weight:640}
+small{font-size:13px;color:#5c6b60}
+button{pointer-events:auto;color:inherit;cursor:pointer;border:0;border-radius:12px;font:600 14px system-ui;background:transparent;padding:13px 17px;display:flex;gap:9px;align-items:center;justify-content:center}
+button:hover{background:#e5ebe3}
+button[aria-pressed=true]{background:#24493f;color:white}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+header button,nav,aside{background:#fffefa;border:1px solid #dedfd6;box-shadow:0 5px 20px #263f3010}
+header button{margin-left:auto}
+nav{display:flex;padding:5px;border-radius:18px}
+footer{bottom:26px;width:100%;display:grid;justify-items:center;gap:14px}
+aside{right:4%;top:50%;transform:translateY(-50%);border-radius:16px;padding:4px}
+aside button{padding:12px}
+#rooms{inset:0;overflow:hidden}
+#rooms span{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:12px;font-weight:600;background:#fffef5e8;border-radius:7px;padding:4px 7px;white-space:nowrap}
+#rooms b{display:block;font-weight:400;font-size:11px}
+@media(max-width:660px){
+header{top:18px;gap:9px}header i{width:36px;height:36px;border-radius:10px}
+h1{font-size:17px}small{font-size:11px}
+button{font-size:13px;padding:12px 10px;gap:5px}
+aside{display:flex;top:auto;bottom:106px;right:50%;transform:translateX(50%)}
+aside button{padding:8px 14px}
+footer{bottom:18px;gap:10px}
+#rooms span{font-size:10px;padding:3px}#rooms b{font-size:9px}
+}
+</style>
+<canvas aria-label="Maquete interativa do apartamento"></canvas>
+<div id="rooms" hidden></div>
+<header>
+<i><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></i>
+<div><h1>Apartamento 57,20 m²</h1><small>3 dormitórios · Final 4</small></div>
+<button id="plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h6m4 0h8M12 3v5m0 8v5"/></svg>Planta</button>
+</header>
+<aside>
+<button id="plus" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="reset" aria-label="Restaurar vista"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+</aside>
+<footer>
+<nav aria-label="Mobiliário">
+<button id="full" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 12V8q0-3 3-3h8q3 0 3 3v4M7 14h10M5 19v2m14-2v2M3 12q4-2 4 3h10q0-5 4-3v7H3z"/></svg>Com móveis</button>
+<button id="empty" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6v12l9 4 9-4V6M3 14l9-4 9 4M12 2v8"/></svg>Sem móveis</button>
+</nav>
+<small id="hint">Arraste para girar · Role ou use a pinça para ampliar</small>
+</footer>
+<script src="app.js"></script>
+</html>

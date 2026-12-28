@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "esbuild model.js --bundle --minify --outfile=docs/app.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}
