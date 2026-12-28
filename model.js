@@ -102,7 +102,7 @@ wall(-.14,5.7,.1,2.4,.2)
 wall(-.04,5.7,1.09,.06,.2)
 box(-.13,5.7,.075,2.4,.04,dark,.83)
 for(let i=0;i<=12;i++) box(-.12,5.71+i*.195,.04,.03,.63,dark,.2)
-wall(-.14,8.1,6.59,.14)
+wall(-.14,8.1,6.59,.14,.31)
 wall(7.25,8.1,.14,.14)
 door(7.21,7.3,.04,.8)
 
@@ -126,13 +126,47 @@ round(5,2.47,.11,.04,dark,.99)
 box(4.98,2.2,.04,.27,.04,dark,.99)
 
 group = furniture
-function bed(x,z,w,cover){
+function bedding(x,z,w,length,cover,y){
+  box(x,z,w,length,.18,ivory,y,.06)
+  box(x,z+.55,w,length-.55,.07,cover,y+.16,.035)
+  box(x,z+length-.43,w,.32,.035,linen,y+.23,.015)
+  const pillows=w>1?2:1
+  for(let i=0;i<pillows;i++) box(x+.07+i*w/pillows,z+.07,w/pillows-.14,.38,.12,ivory,y+.18,.055)
+}
+function bed(x,z,w,cover,side=0){
   box(x,z,w,.09,.88,oak,0,.03)
-  box(x,z+.09,w,1.9,.26,oak,0,.04)
-  box(x,z+.09,w,1.9,.21,ivory,.26,.07)
-  box(x-.015,z+.65,w+.03,1.36,.09,cover,.45,.04)
-  box(x-.02,z+1.54,w+.04,.36,.05,linen,.54,.02)
-  for(let i=0;i<(w>1?2:1);i++) box(x+.09+i*.68,z+.17,w>1?.6:w-.18,.4,.13,ivory,.47,.06)
+  if(!side) box(x+.05,z+.1,w-.1,1.84,.42,oak,0,.04)
+  else box(side>0?x:x+w-.025,z+.09,.025,1.9,.42,oak)
+  box(x,z+.09,w,1.9,.12,oak,.42,.04)
+  bedding(x,z+.09,w,1.9,cover,.54)
+}
+const trundles=[]
+function bicama(x,z,w,extra,cover,side){
+  bed(x,z,w,cover,side)
+  const drawer=new T.Group()
+  furniture.add(drawer)
+  group=drawer
+  const left=x+(w-extra)/2
+  box(left,z+.1,extra,1.88,.075,oak,.025,.025)
+  bedding(left,z+.1,extra,1.88,cover,.1)
+  box(side>0?left+extra-.025:left,z+.1,.025,1.88,.28,oak,.035)
+  for(const offset of [.45,1.32]) box(side>0?left+extra-.025:left,z+offset,.025,.16,.028,dark,.16)
+  group=furniture
+  trundles.push({drawer,travel:side*(w+extra)/2})
+}
+function wardrobe(x,z,width,depth,angle){
+  const cabinet=new T.Group()
+  cabinet.position.set(x,0,z)
+  cabinet.rotation.y=angle
+  furniture.add(cabinet)
+  group=cabinet
+  box(0,0,width,depth-.03,1.22,oak)
+  for(let i=0;i<3;i++){
+    const panel=width/3
+    box(i*panel+.004,depth-.03,panel-.008,.022,1.2,i===1?linen:ivory)
+    box(i*panel+.035,depth-.008,.016,.008,.32,dark,.54)
+  }
+  group=furniture
 }
 function plant(x,z,s){
   round(x,z,s*.58,s,0xc1815d)
@@ -143,28 +177,17 @@ function plant(x,z,s){
     leaf.rotation.set(0,-angle,-.35-i*.06,'YXZ')
   }
 }
-function desk(x,z){
-  box(x,z,1,.48,.05,oak,.72)
-  for(const dx of [0,.95]) box(x+dx,z,.05,.48,.72,oak)
-  box(x+.3,z+.56,.42,.39,.44,sage,0,.04)
-  box(x+.3,z+.92,.42,.04,.33,sage,.44)
-  box(x+.27,z+.13,.46,.28,.02,dark,.77)
-  box(x+.27,z+.1,.46,.025,.31,dark,.77)
-  plant(x+.87,z+.23,.085)
-}
 bed(.54,.03,1.4,sage)
 for(const x of [.07,2.02]){
   box(x,.1,.38,.4,.46,oak,0,.015)
   round(x+.19,.3,.045,.17,dark,.46)
   round(x+.19,.3,.14,.17,ivory,.63)
 }
-box(.13,2.54,1.99,.56,1.18,linen)
-for(let i=0;i<4;i++) box(.14+i*.495,2.53,.485,.02,1.16,ivory)
-bed(4.49,.04,.88,clay)
-desk(2.71,.04)
-bed(.09,3.24,.88,0x66869a)
-desk(1.32,5.08)
-box(1.38,3.21,.91,.54,1.13,linen)
+wardrobe(2.4,3.1,2.4,.55,Math.PI)
+wardrobe(2.64,1.9,1.9,.55,Math.PI/2)
+wardrobe(3.07,4.1,1.5,.56,-Math.PI/2)
+bicama(4.61,.04,.84,.78,clay,-1)
+bicama(.03,3.24,.9,.84,0x66869a,1)
 box(3.98,2.21,.46,.7,1.01,oak)
 box(6.59,3,.62,.62,.9,ivory,0,.035)
 round(6.9,3.32,.22,.02,dark,.9)
@@ -173,18 +196,19 @@ box(5.59,6.23,.59,.61,.89,0xa4ada9)
 box(5.59,6.23,.59,.61,.02,dark,.89)
 for(const x of [5.74,6.02]) for(const z of [6.39,6.67]) round(x,z,.104,.01,0x6b6f6e,.91)
 // Estar e jantar
-box(1.57,6.12,1.95,1.66,.022,linen)
-box(1.55,5.74,1.96,.82,.32,sage,0,.09)
-box(1.55,5.74,1.96,.2,.74,sage,0,.06)
-for(const x of [1.55,3.34]) box(x,5.74,.17,.82,.55,sage,0,.06)
-for(const x of [1.73,2.54]) box(x,5.95,.79,.58,.15,0x95a58e,.32,.06)
-for(const x of [1.76,2.92]) box(x,5.91,.36,.23,.33,x<2?clay:linen,.47,.08).rotation.x=-.28
-round(2.54,7.04,.31,.34,oak)
-round(2.54,7.04,.33,.04,0xd29f71,.34)
-plant(2.54,7.04,.09)
-box(1.53,7.79,1.94,.31,.39,oak)
-box(1.83,7.97,1.36,.07,.73,dark,.4,.026)
-round(4.59,6.02,.46,.055,oak,.74)
+box(1.55,6.07,1.9,1.45,.022,linen)
+box(1.55,7.25,1.9,.82,.32,sage,0,.09)
+box(1.55,7.87,1.9,.2,.74,sage,0,.06)
+for(const x of [1.55,3.28]) box(x,7.25,.17,.82,.55,sage,0,.06)
+for(const x of [1.72,2.51]) box(x,7.27,.77,.59,.15,0x95a58e,.32,.06)
+for(const x of [1.76,2.88]) box(x,7.62,.36,.23,.33,x<2?clay:linen,.47,.08).rotation.x=.28
+round(2.5,6.67,.22,.34,oak)
+round(2.5,6.67,.24,.04,0xd29f71,.34)
+plant(2.5,6.67,.09)
+box(1.39,5.72,1.6,.32,.39,oak)
+box(1.625,5.74,1.13,.06,.65,dark,.4,.026)
+box(1.65,5.8,1.08,.01,.6,0x263636,.425)
+round(4.59,6.02,.42,.055,oak,.74)
 round(4.59,6.02,.12,.74,oak)
 for(let i=0;i<4;i++){
   const chair=new T.Group()
@@ -272,7 +296,7 @@ scene.add(sun)
 const byId=id=>document.getElementById(id)
 const rooms=byId('rooms')
 const labels=[
-  [1.25,1.55,'Dormitório','2,54 × 3,10 m'],
+  [1.25,1.55,'Casal','2,54 × 3,10 m'],
   [4.04,1.05,'Dormitório','2,81 × 2,10 m'],
   [1.53,4.4,'Dormitório','3,07 × 2,40 m'],
   [4.83,3.35,'Banho','1,28 × 1,78 m'],
@@ -300,10 +324,10 @@ function resize(){
   renderer.setSize(innerWidth,innerHeight)
   const mobile=innerWidth<=660
   const scale=Math.min((innerWidth-(mobile?26:165))/(topView?7.95:10.5),
-    (innerHeight-(mobile?225:187))/(topView?8.85:9.45))
+    (innerHeight-(mobile?271:233))/(topView?8.85:9.45))
   const halfWidth=innerWidth/scale/2
   const halfHeight=innerHeight/scale/2
-  const offset=(mobile?41:30)/scale
+  const offset=(mobile?65:54)/scale
   Object.assign(camera,{left:-halfWidth,right:halfWidth,top:halfHeight-offset,bottom:-halfHeight-offset})
   camera.updateProjectionMatrix()
   draw()
@@ -336,6 +360,14 @@ function furnish(visible){
 }
 byId('full').onclick=()=>furnish(true)
 byId('empty').onclick=()=>furnish(false)
+byId('sizes').onclick=()=>byId('dimensions').showModal()
+byId('beds').onclick=()=>{
+  const open=byId('beds').getAttribute('aria-pressed')==='false'
+  for(const {drawer,travel} of trundles) drawer.position.x=open?travel:0
+  byId('beds').setAttribute('aria-pressed',open)
+  byId('beds').textContent=open?'Fechar bicamas':'Abrir bicamas'
+  furnish(true)
+}
 byId('plan').onclick=()=>view(!topView)
 byId('reset').onclick=()=>view(false)
 function zoom(factor){

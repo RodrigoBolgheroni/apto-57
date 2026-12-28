@@ -21,6 +21,18 @@ header button,nav,aside{background:#fffefa;border:1px solid #dedfd6;box-shadow:0
 header button{margin-left:auto}
 nav{display:flex;padding:5px;border-radius:18px}
 footer{bottom:26px;width:100%;display:grid;justify-items:center;gap:14px}
+footer .tools{display:flex;gap:8px}
+.tools button{background:#fffefa;border:1px solid #dedfd6;font-size:13px;padding:9px 13px}
+.tools button[aria-pressed=true]{background:#24493f}
+dialog{border:0;border-radius:20px;padding:22px;width:min(480px,94vw);max-height:88dvh;color:inherit;background:#fffefa}
+dialog::backdrop{background:#152c2666}
+dialog h2{margin:0 0 5px;font-size:20px}
+dialog button{float:right;padding:0 8px;font-size:21px}
+dialog table{width:100%;border-collapse:collapse;margin:14px 0}
+td,th{padding:7px 0;text-align:left;font-size:13px}
+td:last-child{text-align:right;white-space:nowrap}
+th{color:#285345;border-bottom:1px solid #dedfd6;padding-top:12px}
+dialog p{font-size:13px;line-height:1.5;margin:8px 0}
 aside{right:4%;top:50%;transform:translateY(-50%);border-radius:16px;padding:4px}
 aside button{padding:12px}
 #rooms{inset:0;overflow:hidden}
@@ -30,7 +42,7 @@ aside button{padding:12px}
 header{top:18px;gap:9px}header i{width:36px;height:36px;border-radius:10px}
 h1{font-size:17px}small{font-size:11px}
 button{font-size:13px;padding:12px 10px;gap:5px}
-aside{display:flex;top:auto;bottom:106px;right:50%;transform:translateX(50%)}
+aside{display:flex;top:auto;bottom:154px;right:50%;transform:translateX(50%)}
 aside button{padding:8px 14px}
 footer{bottom:18px;gap:10px}
 #rooms span{font-size:10px;padding:3px}#rooms b{font-size:9px}
@@ -49,11 +61,47 @@ footer{bottom:18px;gap:10px}
 <button id="reset" aria-label="Restaurar vista"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
 </aside>
 <footer>
+<div class="tools">
+<button id="beds" aria-pressed="false">Abrir bicamas</button>
+<button id="sizes">Medidas dos móveis</button>
+</div>
 <nav aria-label="Mobiliário">
 <button id="full" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 12V8q0-3 3-3h8q3 0 3 3v4M7 14h10M5 19v2m14-2v2M3 12q4-2 4 3h10q0-5 4-3v7H3z"/></svg>Com móveis</button>
 <button id="empty" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6v12l9 4 9-4V6M3 14l9-4 9 4M12 2v8"/></svg>Sem móveis</button>
 </nav>
 <small id="hint">Arraste para girar · Role ou use a pinça para ampliar</small>
 </footer>
+<dialog id="dimensions" aria-labelledby="title">
+<form method="dialog"><button aria-label="Fechar">×</button></form>
+<h2 id="title">Medidas dos móveis</h2>
+<small>Medidas externas em cm · largura × profundidade</small>
+<table>
+<tr><th colspan="2">Casal · 254 × 310 cm</th></tr>
+<tr><td>Cama com cabeceira</td><td>140 × 199</td></tr>
+<tr><td>Guarda-roupa de correr</td><td>240 × 55</td></tr>
+<tr><td>Mesas de cabeceira (cada)</td><td>38 × 40</td></tr>
+<tr><th colspan="2">Quarto menor · 281 × 210 cm</th></tr>
+<tr><td>Bicama fechada / aberta</td><td>84 / 162 × 199</td></tr>
+<tr><td>Guarda-roupa de correr</td><td>190 × 55</td></tr>
+<tr><th colspan="2">Quarto maior · 307 × 240 cm</th></tr>
+<tr><td>Bicama fechada / aberta</td><td>90 / 174 × 199</td></tr>
+<tr><td>Guarda-roupa de correr</td><td>150 × 56</td></tr>
+<tr><th colspan="2">Estar e jantar</th></tr>
+<tr><td>Sofá</td><td>190 × 82</td></tr>
+<tr><td>Rack</td><td>160 × 32</td></tr>
+<tr><td>TV (largura × altura)</td><td>113 × 65</td></tr>
+<tr><td>Mesa de centro</td><td>Ø 48</td></tr>
+<tr><td>Mesa de jantar</td><td>Ø 84</td></tr>
+<tr><td>Cadeiras (cada)</td><td>42 × 41</td></tr>
+<tr><td>Tapete</td><td>190 × 145</td></tr>
+<tr><th colspan="2">Cozinha e serviço</th></tr>
+<tr><td>Geladeira</td><td>59 × 58</td></tr>
+<tr><td>Fogão</td><td>59 × 61</td></tr>
+<tr><td>Lavadora</td><td>62 × 62</td></tr>
+<tr><td>Mesa do terraço</td><td>Ø 56</td></tr>
+</table>
+<p>Com as bicamas abertas, sobram 64 cm e 74 cm diante dos guarda-roupas. A cama de casal fica a 53 cm do armário.</p>
+<p>Confira as medidas externas, incluindo puxadores e cabeceira, e as folgas de instalação no local antes de comprar.</p>
+</dialog>
 <script src="app.js"></script>
 </html>
